@@ -8,13 +8,16 @@
 - Повний попередній дизайн перенесено з ChaosLab-technical-design-uk, назву змінено на Seism, пізніші уточнення додано.
 - Поруч створено `Дипломна документація/` та `Методичні матеріали/` з описами призначення.
 - Є контекст, decision log, roadmap/backlog, setup, GitHub guide, collaboration/maintenance, sources і academic notes.
+- Власник встановив .NET SDK 10.0.403 і надав вивід перевірки; SDK 9 залишився поруч.
+- Git ініціалізовано власником. Read-only перевірка показала чисту `main`, tracking `origin/main` і origin `https://github.com/aemuw/Seism.git` до поточних правок документації. Вміст remote зараз не перевірявся.
+- За новою вимогою скорочено головний README до задуму продукту, назви гілок у правилах/прикладах задаються без префікса інструмента.
 
 ## Ще не зроблено
 
 - Немає application code, .NET solution, React app, package manifests, migrations чи CI workflow.
 - Не виконано discovery/fault/telemetry spikes. Жодна product capability не позначена verified.
-- Git не ініціалізовано. Немає commits, remote URL чи створеного цим помічником GitHub repository; нічого не push-илося.
-- Не встановлено .NET 10 чи інші залежності в межах цієї роботи.
+- Поточні зміни README/docs не committed і не pushed цим помічником. Нову гілку в цьому кроці не створено.
+- Інші application dependencies ще не встановлювалися в межах роботи помічника.
 - Методичок і затверджених кафедрою критеріїв у workspace поки немає; academic requirements не підтверджені.
 
 ## Перевірка документації під час перенесення
@@ -23,14 +26,14 @@
 - Перевірено 38 локальних Markdown links: missing targets не знайдено.
 - У technical-design збережено 36 numbered sections; code fences парні, replacement-character encoding errors не знайдено.
 - Незалежний read-only review контексту/рішень/native profile/setup workflow не виявив матеріальних суперечностей; після цього додатково узгоджено Compose-first фрази в повному дизайні.
-- `.git` відсутній у Seism і батьківській робочій папці. Software build/tests не запускалися, бо product code ще немає.
+- Під час початкового перенесення `.git` був відсутній; згодом власник ініціалізував repository у Seism. Software build/tests не запускалися, бо product code ще немає. Число links вище стосується початкового стану docs.
 
 ## Перевірка середовища 2026-11-04
 
 | Інструмент | Побачений стан |
 |---|---|
 | Git | 2.51.0.windows.2 |
-| .NET SDK | Тільки 9.0.306 у результаті `dotnet --list-sdks`; .NET 10 відсутній у цьому переліку |
+| .NET SDK | Спочатку 9.0.306; пізніше власник надав список із 9.0.306 і 10.0.403 та `dotnet --version` = 10.0.403 |
 | Node.js | v24.21.0 |
 | npm | 11.19.0 через `npm.cmd` |
 | Docker CLI | 29.2.1 |
@@ -42,14 +45,13 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
-1. Прочитати setup-windows.md і встановити .NET 10 SDK, якщо його ще немає після цього snapshot.
-2. Створити порожній GitHub repo `Seism` (рекомендовано private на час розробки) і взяти HTTPS URL.
-3. За github-workflow.md ініціалізувати **наявну** папку Seism, зробити перший commit документації, додати remote і push. Не clone поверх непорожньої Seism.
-4. Після GitHub/setup разом підготувати мінімальний spike і пояснити кожен крок. Не починати автоматично великий solution.
+1. Переглянути поточні README/docs changes і за потреби commit/push; init/remote add повторювати не потрібно.
+2. Для наступної задачі використовувати гілку `first-discovery-spike` без префікса інструмента.
+3. Разом підготувати мінімальний spike і пояснити кожен крок. Product code і великий solution у поточному кроці не створювалися.
 
 ## Відкриті питання
 
-- GitHub username/repository URL і ліцензія майбутнього коду.
+- Ліцензія майбутнього коду; repository URL уже відомий.
 - Кафедральні вимоги, фактичний дедлайн, доступні години на тиждень.
 - Остаточний primary IDE (наявний VS Code підходить; Visual Studio/Rider не є обов’язковими).
 - Supervisor і PID/process-tree ownership для native Windows Agent; перевірити spike до claims про recovery.

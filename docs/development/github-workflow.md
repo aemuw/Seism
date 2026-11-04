@@ -1,14 +1,14 @@
 # GitHub: від наявної папки до першого push
 
-Дата: 2026-11-04. Git — локальна історія; GitHub — remote hosting. Репозиторій ще не створено/не під’єднано цією роботою.
+Дата: 2026-11-04. Git — локальна історія; GitHub — remote hosting. Репозиторій уже створено: [aemuw/Seism](https://github.com/aemuw/Seism). Локальна `main` відстежує `origin/main`; origin — `https://github.com/aemuw/Seism.git`. Кроки початкового налаштування нижче залишені як довідка; повторювати init/remote add у вже налаштованому repo не потрібно.
 
 ## 1. Створити remote repository
 
-На GitHub створити новий repository з ім’ям `Seism`. Рекомендовано private на час навчальної розробки. Description: `Architecture-aware resilience testing for polyglot systems`.
+На GitHub створити новий repository з ім’ям `Seism`. Private або Public — вибір власника; private не є вимогою. Description: `Architecture-aware resilience testing for polyglot systems`. Для поточного проєкту цей крок уже виконано.
 
 **Не додавати** на GitHub README, .gitignore або license при створенні: наші файли вже є локально, і remote має залишитися порожнім. Ліцензію оберемо окремо; private repository не дорівнює open-source license.
 
-Скопіювати HTTPS URL зі сторінки repository. Це буде адреса виду `https://github.com/ВАШ-АКАУНТ/Seism.git`; у командах нижче замінити placeholder власною адресою.
+HTTPS URL поточного repository: `https://github.com/aemuw/Seism.git`.
 
 ## 2. Працювати саме в Seism
 
@@ -55,22 +55,22 @@ git commit -m "docs: establish Seism project context and development workflow"
 ## 5. Під’єднати GitHub і відправити
 
 ```powershell
-git remote add origin https://github.com/ВАШ-АКАУНТ/Seism.git
+git remote add origin https://github.com/aemuw/Seism.git
 git remote -v
 git push -u origin main
 ```
 
-Замінити URL. При HTTPS sign-in використовувати browser/credential manager або підтримуваний GitHub спосіб; звичайний account password не є Git HTTPS token. Якщо бачиш `origin already exists`, не видаляти його навмання: перевірити `git remote -v`. Якщо remote не порожній/rejected push — не робити force push; спочатку розібрати різницю.
+Для цього проєкту origin уже налаштований: повторний `remote add` не виконувати. При HTTPS sign-in використовувати browser/credential manager або підтримуваний GitHub спосіб; звичайний account password не є Git HTTPS token. Якщо бачиш `origin already exists`, не видаляти його навмання: перевірити `git remote -v`. Якщо remote не порожній/rejected push — не робити force push; спочатку розібрати різницю.
 
-Відкрити GitHub і перевірити README/docs. Це є підтвердженням remote setup, якого нині ще немає.
+Відкрити GitHub і перевірити README/docs після push. Наявність local remote-tracking branch сама по собі не є свіжою перевіркою вмісту GitHub.
 
 ## Щоденний простий workflow
 
-Одна невелика задача → пояснення → зміна → перевірка → docs → commit. Для feature-етапів рекомендуємо короткі branches `codex/<task>` у роботі цього помічника; інший узгоджений branch naming допускається. PR корисний для огляду diff, але не потрібен на кожну орфографічну правку. Не створювати складний GitFlow для одного студента.
+Одна невелика задача → пояснення → зміна → перевірка → docs → commit. Назви гілок описують задачу без префікса інструмента чи помічника: наприклад `first-discovery-spike`. PR корисний для огляду diff, але не потрібен на кожну орфографічну правку. Не створювати складний GitFlow для одного студента.
 
 ```powershell
 git status
-git switch -c codex/first-discovery-spike
+git switch -c first-discovery-spike
 ```
 
 Подальші commit/push робити після конкретної готової зміни. Перед початком із різних комп’ютерів перевіряти remote updates і uncommitted work; не `pull` поверх незрозумілих локальних змін.
@@ -80,7 +80,7 @@ git switch -c codex/first-discovery-spike
 У батьківській папці, де ще немає Seism:
 
 ```powershell
-git clone https://github.com/ВАШ-АКАУНТ/Seism.git
+git clone https://github.com/aemuw/Seism.git
 Set-Location -LiteralPath './Seism'
 ```
 

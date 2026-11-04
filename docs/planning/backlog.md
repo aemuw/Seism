@@ -6,9 +6,10 @@
 
 - [x] Перенести повний дизайн, додати пізніші уточнення, name Seism, handoff і collaboration rules.
 - [x] Зафіксувати перевірений tool inventory, не встановлюючи software.
-- [ ] Власник створив empty GitHub repository; URL відомий.
-- [ ] .NET 10 SDK підтверджено на машині.
-- [ ] Git init/commit/remote/push документації виконано й перевірено.
+- [x] Власник створив GitHub repository; URL https://github.com/aemuw/Seism відомий.
+- [x] Власник надав вивід перевірки .NET 10 SDK 10.0.403.
+- [x] Локальний Git ініціалізовано власником; перевірено origin і tracking `main...origin/main`.
+- [ ] Свіжа перевірка опублікованого вмісту GitHub після наступного docs push.
 - [ ] Додано методички/фактичний deadline або зафіксовано їх відсутність.
 
 ## P1 — довести вертикальний цикл

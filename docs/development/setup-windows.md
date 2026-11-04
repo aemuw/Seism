@@ -1,14 +1,14 @@
 # Підготовка середовища Windows
 
-Snapshot: 2026-11-04. Пояснення для початку роботи; не команда встановити все одразу.
+Snapshot: 2026-11-04, з подальшим уточненням власника про встановлений .NET 10 SDK. Пояснення для початку роботи; не команда встановити все одразу. Якщо крок уже виконаний, повторювати його не потрібно.
 
 ## Що потрібно зараз
 
 | Інструмент | Для чого | Фактичний стан | Дія |
 |---|---|---|---|
 | Git | Локальна історія змін і зв’язок із GitHub | 2.51.0.windows.2 | Уже є |
-| GitHub account | Remote repository | Account/URL не перевірені | Створити private Seism repo |
-| .NET 10 **SDK** | Компіляція/запуск C# backend, Agent, tests | Знайдено тільки SDK 9.0.306 | Встановити .NET 10 SDK поруч із 9; видаляти 9 не потрібно |
+| GitHub account | Remote repository | aemuw/Seism; origin налаштовано | Початкове налаштування вже виконано; visibility за вибором власника |
+| .NET 10 **SDK** | Компіляція/запуск C# backend, Agent, tests | Власник надав вивід про SDK 10.0.403 поруч із 9.0.306 | Уже встановлено; видаляти 9 не потрібно |
 | VS Code | Редагування, terminal, debugger | Executable є | Можна використати наявний |
 | C# tooling | Navigation/debug/test у VS Code | Extensions не перевірено | Перевірити/додати C# Dev Kit за потреби |
 | Node.js + npm | Build frontend React/TypeScript | Node 24.21.0, npm 11.19.0 | Зараз перевстановлення не потрібне; version compatibility перевірити при frontend scaffold |

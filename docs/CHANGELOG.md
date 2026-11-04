@@ -1,5 +1,11 @@
 # Історія змін
 
+## 2026-11-04 — README і назви гілок
+
+- Головний README скорочено до назви та короткого опису запланованого продукту.
+- Назви гілок у правилах і прикладах — без префікса інструмента, зокрема `first-discovery-spike`.
+- Актуалізовано current-state: user-reported .NET SDK 10.0.403, наявний Git repo і origin https://github.com/aemuw/Seism.git. Application code, нові branches, commits і push у цьому кроці не створювалися.
+
 ## 2026-11-04 — перенесення в Seism
 
 - Назву Seism зафіксовано як вибір власника; ChaosLab лишається історичною назвою.
