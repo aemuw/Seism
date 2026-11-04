@@ -100,6 +100,47 @@ public sealed class DiscoveryScannerTests : IDisposable
                 cancellationToken: cancellation.Token));
     }
 
+    [Fact]
+    public async Task ScanAsync_FindsExpressInNestedManifestAndSkipsExcludedFiles()
+    {
+        string relativePath = Path.Combine("backend", "package.json");
+        CreateFile(relativePath);
+
+        await File.WriteAllTextAsync(
+            Path.Combine(_root.FullName, relativePath),
+            """
+            {
+              "dependencies": {
+                "express": "^5.0.0"
+              }
+            }
+            """);
+
+        //прожній файл є некоректним JSON
+        //якщо scanner спробує його читати, тест впаде
+        CreateFile(Path.Combine(
+            "backend", "node_modules", "demo", "package.json"));
+
+        var scanner = new DiscoveryScanner();
+
+        IReadOnlyList<TechnologyFinding> findings =
+            await scanner.ScanAsync(_root.FullName);
+
+        Assert.Equal(2, findings.Count);
+
+        Assert.Contains(
+            findings,
+            finding =>
+                finding.Technology == "JavaScript / TypeScript ecosystem"
+                && finding.EvidencePath == relativePath);
+
+        Assert.Contains(
+            findings,
+            finding =>
+                finding.Technology == "Express"
+                && finding.EvidencePath == relativePath);
+    }
+
     private void CreateFile(string relativePath)
     {
         string fullPath = Path.Combine(_root.FullName, relativePath);

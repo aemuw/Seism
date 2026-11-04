@@ -29,7 +29,7 @@ try
 
     var scanner = new DiscoveryScanner();
     IReadOnlyList<TechnologyFinding> findings =
-        scanner.Scan(projectPath);
+        await scanner.ScanAsync(projectPath);
 
     if (jsonOutput)
     {
@@ -51,7 +51,7 @@ try
     if (findings.Count == 0)
     {
         Console.WriteLine(
-            "Підтримуваних manifest-файлів у корені папки не знайдено.");
+            "Підтримуваних manifest-файлів не знайдено.");
     }
 
     foreach (TechnologyFinding finding in findings)
@@ -62,6 +62,11 @@ try
     }
 
     return 0;
+}
+catch (JsonException exception)
+{
+    Console.Error.WriteLine($"Помилка JSON: {exception.Message}");
+    return 3;
 }
 catch (UnauthorizedAccessException)
 {

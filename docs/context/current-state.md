@@ -1,6 +1,6 @@
 # Поточний стан
 
-Оновлено: 2026-11-04. Оновлювати наприкінці змістовного робочого етапу.
+Оновлено: 2026-11-05. Оновлювати наприкінці змістовного робочого етапу.
 
 ## Реально зроблено
 
@@ -55,10 +55,13 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
-1. Зафіксувати bounded recursion, ScanOptions, regression tests і актуальні docs окремим commit; push виконує власник.
-2. Рекомендована межа `first-discovery-spike`: поточний filename discovery + JSON + bounded traversal + regression tests, потім коротка фінальна перевірка та PR/merge за рішенням власника. Наразі PR/merge не виконувати.
-3. Читання package.json/framework detection через async I/O рекомендується винести в наступну гілку, щоб spike не розростався без кінцевої межі. Це пропозиція, ще не виконана зміна Git.
+1. Власник зробив commit і merge PR #1; screenshot показав merge у main. Локально поточна гілка `manifest-analysis`, робоче дерево чисте до цієї правки docs. Після інструкції sync/branch/test власник повідомив, що все добре; detailed test output не надано.
+2. Власник надав output test-first перевірки PackageJsonAnalyzer: total 6, succeeded 5, failed 1; Express test падав з NotImplementedException. Потім реалізував FileStream/JsonDocument.ParseAsync з CancellationToken і пошук express у dependencies; поточні файли прочитано. Після інструкції green run власник відповів «готово», detailed output не надано. Integration у scanner відсутня.
+3. Analyzer повертає назви знайдених технологій; scanner надалі додаватиме relative EvidencePath. Package declaration — hint, не runtime proof. Початковий scope — dependencies; devDependencies розглянути окремо.
 4. Reparse-point behavior і CLI invalid flags/exit codes ще окремі pending checks. Поточний spike не є architecture graph або resilience testing engine.
+5. Negative cases (без Express / лише devDependencies), pre-canceled token і valid JSON понад 1 MiB додані власником. Помічник перевірив red run: 9 passed, 1 failed (size limit). Після bounded async reader до 1 MiB + 1 byte власник коротко підтвердив успіх; detailed green output не надано. 1 MiB — політика spike, не npm restriction.
+6. Власник підтвердив expected red run для invalid shape, потім отримав validation implementation і commit instructions. Локальний log показує e5bd205 (`feat: add bounded async package.json analyzer`), робоче дерево чисте до цієї правки docs. Detailed green test output не надано.
+7. Власник реалізував ScanAsync enrichment поверх filename-only Scan та CLI await/catch JsonException. Помічник перевірив suite: усі 15 tests passed. Integration committed у 8be72a1. Потім перевірено CLI на work/express-demo: human і JSON дають дві знахідки Express/ecosystem із backend/package.json, exit 0. Некоректний work/invalid-manifest-demo дає JSON error із шляхом, без success JSON; LASTEXITCODE явно перевірений як 3. Некоректний JSON поки fail-fast, не silent partial success. Наступне — docs commit, PR/merge manifest-analysis власником; ці Git actions ще не виконані помічником. Після гілки перейти до E03 feasibility spike замість розширення framework catalog.
 
 ## Відкриті питання
 

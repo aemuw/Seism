@@ -1,5 +1,56 @@
 # Історія змін
 
+## 2026-11-05 — CLI перевірено, manifest-analysis готова до PR
+
+- Local log: integration commit 8be72a1. Перевірено human і JSON CLI: Express/ecosystem з одним relative evidence, exit 0.
+- Invalid manifest: зрозуміла JSON error зі шляхом, без success result; PowerShell LASTEXITCODE явно перевірений як 3.
+- Власнику рекомендовано docs commit і PR/merge поточної гілки, потім E03 feasibility spike. Git actions помічником не виконувалися.
+
+## 2026-11-05 — ScanAsync integration: 15 tests passed
+
+- Власник замінив stub; помічник запустив suite з --no-restore: 15 passed, 0 failed.
+- CLI викликає ScanAsync і обробляє JsonException; прибрано trailing whitespace у Program.cs. Окремі CLI normal/JSON runs ще pending. Рекомендовано integration commit; PR/merge не виконувалися.
+
+## 2026-11-05 — diagnosis: ScanAsync лишився заглушкою
+
+- Після повідомлення власника про failure прочитано scanner/Program і повторено suite: 14 passed, 1 failed із NotImplementedException.
+- Program уже викликає await ScanAsync і обробляє JsonException, але тіло ScanAsync усе ще throw new NotImplementedException. Надано точну заміну методу; виправлення власником і green run ще pending.
+
+## 2026-11-05 — ScanAsync red перевірено, надано integration implementation
+
+- Помічник запустив test suite з --no-restore: 14 passed, 1 failed через NotImplementedException у ScanAsync — очікувана причина.
+- Надано ScanAsync enrichment із evidence/sorting/cancellation та CLI await/JsonException handling. Некоректний manifest поки припиняє scan, без часткового success output. Власник ще має внести код і виконати green/CLI checks.
+
+## 2026-11-05 — analyzer committed, підготовка integration test
+
+- Local log підтвердив e5bd205 з package.json analyzer, поточна гілка manifest-analysis.
+- Надано test-first контракт ScanAsync для ecosystem + Express із relative evidence та excluded invalid manifest. Stub/test ще вносить власник, CLI не змінено.
+
+## 2026-11-05 — bounded reader підтверджено власником
+
+- Власник коротко підтвердив успіх попереднього кроку; detailed green output не надано.
+- Наступна інструкція: exact-size boundary та invalid-shape tests перед integration. Нові tests/validation ще не позначені виконаними.
+
+## 2026-11-05 — size-limit red run перевірено
+
+- Помічник запустив `dotnet test tests/Seism.Discovery.Spike.Tests --no-restore`: 10 total, 9 passed, 1 failed. Oversized valid JSON не викликає очікуваної IOException — потрібний red result підтверджено.
+- Власнику надано заміну analyzer: bounded async read до 1 MiB + 1 byte, потім JSON parse із memory stream. Product code помічником не змінювався; green run ще pending.
+
+## 2026-11-05 — реалізація Express reader, наступні boundary tests
+
+- FileStream/JsonDocument analyzer і перейменований test file підтверджені читанням; власник повідомив про завершення попереднього кроку без detailed output.
+- Надано наступні тести: negative findings, cancellation, valid oversized JSON. Обмеження 1 MiB запропоноване для spike; новий red run і реалізація ліміту ще pending. Product files помічник не змінював.
+
+## 2026-11-05 — Express analyzer: підтверджено failing test
+
+- Власник надав output: 5 попередніх tests passed, новий Express test failed із NotImplementedException; збірка обох projects успішна.
+- Надано мінімальну реалізацію async JSON reader для dependencies/express. Реалізація й green run ще не підтверджені; malformed/oversized input, cancellation tests і CLI integration залишаються наступними кроками.
+
+## 2026-11-05 — перехід до manifest-analysis
+
+- Власник об'єднав PR #1 та підтвердив наступні підготовчі кроки; локально перевірено гілку manifest-analysis.
+- Наступна інструкція — test-first контракт окремого package.json analyzer для Express у dependencies. Реалізація parser, запуск нового тесту та integration ще не виконані.
+
 ## 2026-11-04 — regression tests і рекомендована межа першої гілки
 
 - Прочитано xUnit project і п'ять filesystem regression tests; власник підтвердив успіх запуску, помічник runner не запускав.
