@@ -1,5 +1,15 @@
 # Історія змін
 
+## 2026-11-05 — Demo API baseline підтверджено
+
+- Власник надав 200 output Demo API /health і /api/quote, quote містить price=100/currency=UAH. Помічник також перевірив обидва live endpoints: очікувані JSON bodies і 200.
+- Наступне: commit DemoApi/docs власником, потім ручне зупинення тільки власного stub через Ctrl+C → quote 502 при live health 200 → restart stub → quote 200. Fault/recovery outcome ще не перевірений; це manual experiment, не Agent execution.
+
+## 2026-11-05 — наступний крок: Demo API → Stub
+
+- Stub commit d87172a і tracking origin підтверджено local Git state.
+- Надано власнику DemoApi scaffold/code: named HttpClient, 2s timeout, request cancellation, 502/504 mapping. Це навчальний throwaway spike; product code помічник не створював, запуск і failure behavior ще pending.
+
 ## 2026-11-05 — DependencyStub baseline перевірено
 
 - Власник створив minimal web project на net10.0 і надав HTTP output.
