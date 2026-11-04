@@ -55,6 +55,8 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
+Актуальний стан 2026-11-05: manifest-analysis merged у main (d438f7a), поточна гілка failure-observation-spike. Власник створив Seism.DependencyStub net10.0 за [коротким планом](../planning/failure-observation-spike.md). Прочитано Program.cs, live HTTP checks помічника підтвердили /health → 200 з {status: healthy}, /api/price → 200 з {price: 100, currency: UAH} на loopback:5111. Наступне — commit stub/docs власником, потім Demo API із HttpClient. Faults/telemetry ще не реалізовані. Пункти нижче зберігають історію попереднього етапу.
+
 1. Власник зробив commit і merge PR #1; screenshot показав merge у main. Локально поточна гілка `manifest-analysis`, робоче дерево чисте до цієї правки docs. Після інструкції sync/branch/test власник повідомив, що все добре; detailed test output не надано.
 2. Власник надав output test-first перевірки PackageJsonAnalyzer: total 6, succeeded 5, failed 1; Express test падав з NotImplementedException. Потім реалізував FileStream/JsonDocument.ParseAsync з CancellationToken і пошук express у dependencies; поточні файли прочитано. Після інструкції green run власник відповів «готово», detailed output не надано. Integration у scanner відсутня.
 3. Analyzer повертає назви знайдених технологій; scanner надалі додаватиме relative EvidencePath. Package declaration — hint, не runtime proof. Початковий scope — dependencies; devDependencies розглянути окремо.

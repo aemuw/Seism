@@ -1,5 +1,16 @@
 # Історія змін
 
+## 2026-11-05 — DependencyStub baseline перевірено
+
+- Власник створив minimal web project на net10.0 і надав HTTP output.
+- Помічник перевірив live /health і /api/price на 127.0.0.1:5111: обидва 200, очікувані JSON bodies. Відсутнє health body у скопійованому output не відтворилося.
+- Наступне — commit stub/docs, потім Demo API; faults, telemetry й automation ще не готові.
+
+## 2026-11-05 — PR #2 merged, початок failure/observation spike
+
+- Local main чиста, tracking origin/main; merge d438f7a підтверджено log.
+- За погодженим tiny spike збережено короткий план двох local HTTP targets. Власнику надано перший крок створення DependencyStub; application code помічник не створював, запуск ще pending.
+
 ## 2026-11-05 — CLI перевірено, manifest-analysis готова до PR
 
 - Local log: integration commit 8be72a1. Перевірено human і JSON CLI: Express/ecosystem з одним relative evidence, exit 0.
