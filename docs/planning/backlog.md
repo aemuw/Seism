@@ -14,6 +14,10 @@
 
 ## P1 — довести вертикальний цикл
 
+- [x] Підготувати повну карту E00–E18 з milestones/gates і навчальними темами: development-roadmap.md.
+- [x] Console template Seism.Discovery.Spike створено власником; Hello World успішний за його підтвердженням.
+- [x] Root-only manifest scanner реалізовано власником; valid C# folder/missing argument/nonexistent folder дали очікуваний output за його перевірками.
+- [ ] Завершити E01: no-manifest check, перевірка staged files і meaningful scanner commit.
 - [ ] Невеликий погоджений spike plan: files, commands, expected outputs, no enterprise scaffold.
 - [ ] Docker/Compose demo з керованим route, OTel identity, baseline/fault/recovery.
 - [ ] Redis latency 2000 ms: effect receipt, actual metric/trace evidence, owned restore.

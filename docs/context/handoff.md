@@ -11,7 +11,7 @@
 | Задача | Документи |
 |---|---|
 | Setup/GitHub | development/setup-windows.md, github-workflow.md |
-| Architecture/scope | context/project-context.md, decisions/decision-log.md, planning/roadmap.md |
+| Architecture/scope | context/project-context.md, decisions/decision-log.md, planning/development-roadmap.md (детально), planning/roadmap.md (календар) |
 | Agent/faults | design/technical-design-uk.md §§11–15, 23, 26; non-docker-support.md |
 | Graph/discovery | technical-design-uk.md §§5–10, 16–20 |
 | UI/DB | technical-design-uk.md §§21–25, 34 |

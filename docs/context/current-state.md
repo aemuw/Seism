@@ -11,11 +11,14 @@
 - Власник встановив .NET SDK 10.0.403 і надав вивід перевірки; SDK 9 залишився поруч.
 - Git ініціалізовано власником. Read-only перевірка показала чисту `main`, tracking `origin/main` і origin `https://github.com/aemuw/Seism.git` до поточних правок документації. Вміст remote зараз не перевірявся.
 - За новою вимогою скорочено головний README до задуму продукту, назви гілок у правилах/прикладах задаються без префікса інструмента.
+- Власник створив console project `spikes/Seism.Discovery.Spike` на net10.0 і замінив template на root-only manifest scanner. Read-only перевірка Program.cs підтвердила args/path checks, filename rules, evidence output та IOException/UnauthorizedAccessException handling. Поточна гілка — `first-discovery-spike`, spikes поки untracked.
+- Власник надав фактичний output трьох перевірок: `.csproj` у valid project folder знайдено; missing argument показує usage; nonexistent folder дає зрозумілу помилку. Це manual user-reported verification, не automated test suite. Exit codes і no-manifest case ще не підтверджені запуском.
+- Є `docs/planning/development-roadmap.md`: повна карта E00–E18 з milestones, навчальними темами й gates. Поточний етап E01: scanner реалізовано, до закриття лишився no-manifest check і meaningful commit.
 
 ## Ще не зроблено
 
-- Немає application code, .NET solution, React app, package manifests, migrations чи CI workflow.
-- Не виконано discovery/fault/telemetry spikes. Жодна product capability не позначена verified.
+- Є початковий root-only discovery spike; recursive scan/framework/package parsing та інші ecosystem rules runtime-перевірками ще не підтверджені. Основний solution, React app, migrations і CI workflow відсутні.
+- Fault/telemetry/native recovery spikes ще не виконані; початковий filename scan не є architecture discovery або resilience experiment.
 - Поточні зміни README/docs не committed і не pushed цим помічником. Нову гілку в цьому кроці не створено.
 - Інші application dependencies ще не встановлювалися в межах роботи помічника.
 - Методичок і затверджених кафедрою критеріїв у workspace поки немає; academic requirements не підтверджені.
@@ -45,9 +48,9 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
-1. Переглянути поточні README/docs changes і за потреби commit/push; init/remote add повторювати не потрібно.
-2. Для наступної задачі використовувати гілку `first-discovery-spike` без префікса інструмента.
-3. Разом підготувати мінімальний spike і пояснити кожен крок. Product code і великий solution у поточному кроці не створювалися.
+1. Запустити root-only scanner на корені Seism (`-- .`): там немає supported root manifests, `.csproj` знаходиться глибше. Очікується no-manifest message без recursion.
+2. Переглянути й commit pending roadmap/docs окремо від scanner code; перевірити, що bin/obj ігноруються. Commit/push виконує власник.
+3. Після фіксації E01 перейти до E02: structured TechnologyFinding і відділення scan від Console output. Manifest hint не дорівнює runtime dependency.
 
 ## Відкриті питання
 

@@ -1,5 +1,22 @@
 # Історія змін
 
+## 2026-11-04 — перша поведінка Discovery Spike
+
+- Власник реалізував root-only manifest hints із path/args validation і evidence filename.
+- Він надав очікувані outputs для valid C# project, missing argument і nonexistent folder; код прочитано, інші cases не оголошені перевіреними.
+- Current-state/backlog/roadmap актуалізовано; pending no-manifest check і commits. Product code цим кроком не змінювався.
+
+## 2026-11-04 — повна карта розробки
+
+- Додано development-roadmap.md: 19 етапів E00–E18 з роботами, навчальними темами, gates, milestones, supported scope і optional expansion.
+- Описано поточне місце E01, найближчі п’ять кроків і ранні runtime/telemetry/recovery viability checks.
+- Узгоджено docs index, current-state, backlog, handoff і короткий календар; roadmap не є автоматичним дозволом на виконання всіх етапів. Product code не змінено.
+
+## 2026-11-04 — старт Discovery Spike
+
+- Власник створив console project net10.0 у `spikes/Seism.Discovery.Spike` і підтвердив `Hello, World!`.
+- Перевірено template files і гілку `first-discovery-spike`; scanner implementation ще не внесено. Наступний навчальний крок — root-only manifest hints за explicit directory argument.
+
 ## 2026-11-04 — README і назви гілок
 
 - Головний README скорочено до назви та короткого опису запланованого продукту.
