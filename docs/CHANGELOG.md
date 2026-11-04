@@ -1,5 +1,20 @@
 # Історія змін
 
+## 2026-11-05 — автоматичний fault/observe/recovery cycle user-verified
+
+- User output: baseline 3×200, injected stub 500, downstream 502, recovery polling до 200, cleanup succeeded, experiment passed, exit 0.
+- Один positive run підтверджено; cancellation/error cleanup і structured report залишаються pending. Recovery визначено polling, точний час не виміряно. Production або Agent guarantees не заявляються.
+
+## 2026-11-05 — Runner baseline user-verified, інструкція full cycle
+
+- Власник надав три baseline 200 та exit 0. Часи до headers не є загальним latency benchmark.
+- Надано повний tiny runner із bounded recovery wait та independent cleanup token; full-cycle verification ще pending. Application files змінює власник.
+
+## 2026-11-05 — Runner: інструкція baseline-only
+
+- Надано власнику console scaffold і першу фазу Runner: три GET до DemoApi із status/time-to-headers, timeout і cancellation.
+- Application files помічник не створював. Запуск baseline та automated fault/recovery ще pending.
+
 ## 2026-11-05 — HTTP 500 TTL: manual experiment підтверджено
 
 - User curl output: activation=200 (15s), stub=500, DemoApi=502, пізніший quote=200 до explicit reset; reset endpoint=200.
