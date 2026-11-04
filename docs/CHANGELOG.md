@@ -1,5 +1,22 @@
 # Історія змін
 
+## 2026-11-05 — HTTP 500 TTL: manual experiment підтверджено
+
+- User curl output: activation=200 (15s), stub=500, DemoApi=502, пізніший quote=200 до explicit reset; reset endpoint=200.
+- Відновлення після expiry спостережено; точний recovery timing не виміряно. Reset викликано вже після expiry, тому early-reset behavior ще не verified.
+- Наступне — commit поточної поведінки, потім повторювані observations phase/status/duration; OTel і Agent ще відсутні.
+
+## 2026-11-05 — manual recovery підтверджено, наступне HTTP 500 TTL
+
+- Власник підтвердив recovery без restart DemoApi; live curl помічника отримав quote=200 з очікуваною ціною.
+- Надано наступний код stub для bounded HTTP 500 на 15s і explicit reset. Monotonic deadline й atomic access; health лишається liveness. Новий fault код/запуск ще pending, не Agent capability.
+
+## 2026-11-05 — outage: спостережено 504 замість очікуваного 502
+
+- User output: health=200, quote=504 із timeout response під час stop stub.
+- Direct curl до stub не встановив connection й завершився приблизно через 2.035s; timeout DemoApi=2s. Connect-failure timing узгоджується з observed timeout, але внутрішню socket cause HttpClient окремо не трасували.
+- Уточнено manual-outage expectation: 502 або 504 залежно від timing, bounded failure при live API. Production code не змінювався, recovery ще pending.
+
 ## 2026-11-05 — Demo API baseline підтверджено
 
 - Власник надав 200 output Demo API /health і /api/quote, quote містить price=100/currency=UAH. Помічник також перевірив обидва live endpoints: очікувані JSON bodies і 200.
