@@ -1,5 +1,10 @@
 # Історія змін
 
+## 2026-11-04 — JSON режим реалізовано власником
+
+- Прочитано Program.cs із --json/System.Text.Json; власник підтвердив попередні normal/JSON/empty сценарії.
+- Fixture commit 4bbc21c підтверджено local log; JSON code ще modified. Наступне — capture у ignored work/ і external parse; цієї перевірки ще не заявляємо.
+
 ## 2026-11-04 — mixed-root fixture перевірено
 
 - Правильне розміщення package.json/requirements.txt/pom.xml/README підтверджене inventory; власник надав output трьох очікуваних hints.

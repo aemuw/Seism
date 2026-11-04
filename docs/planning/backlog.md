@@ -21,7 +21,8 @@
 - [x] No-manifest E01 і чотири regression outputs після refactor підтверджено власником.
 - [x] E02: TechnologyFinding/DiscoveryScanner, CLI/output окремо; mismatch type виправлено, refactor працює за manual runs власника.
 - [x] Refactor committed у c863670; mixed-root fixture створена, власник підтвердив усі три JS/TS/Python/JVM hints.
-- [ ] Commit fixture і додати optional --json output (planned, ще не реалізовано); перевірити normal/JSON/empty/error cases.
+- [x] Fixture committed у 4bbc21c; --json реалізовано в Program.cs, власник підтвердив normal/JSON/empty сценарії коротким повідомленням.
+- [ ] JSON capture/external parse, explicit invalid-flag/exit-code checks, commit JSON change.
 - [ ] Невеликий погоджений spike plan: files, commands, expected outputs, no enterprise scaffold.
 - [ ] Docker/Compose demo з керованим route, OTel identity, baseline/fault/recovery.
 - [ ] Redis latency 2000 ms: effect receipt, actual metric/trace evidence, owned restore.

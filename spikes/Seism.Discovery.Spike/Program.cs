@@ -1,14 +1,19 @@
-﻿using Seism.Discovery.Spike;
+﻿using System.Text.Json;
+using Seism.Discovery.Spike;
 
-if (args.Length != 1)
+if (args.Length < 1 ||
+    args.Length > 2 ||
+    args[0] == "--json" ||
+    (args.Length == 2 && args[1] != "--json"))
 {
     Console.Error.WriteLine(
-        "Вкажи один аргумент: шлях до папки проєкту.");
+        "Використання: Seism.Discovery.Spike <шлях> [--json]");
 
     return 1;
 }
 
 string projectPath = args[0];
+bool jsonOutput = args.Length == 2;
 
 if (!Directory.Exists(projectPath))
 {
@@ -22,12 +27,26 @@ try
 {
     projectPath = Path.GetFullPath(projectPath);
 
-    Console.WriteLine($"Аналіз папки: {projectPath}");
-    Console.WriteLine();
-
     var scanner = new DiscoveryScanner();
     IReadOnlyList<TechnologyFinding> findings =
         scanner.Scan(projectPath);
+
+    if (jsonOutput)
+    {
+        var options = new JsonSerializerOptions
+        {
+            WriteIndented = true,
+            PropertyNamingPolicy = JsonNamingPolicy.CamelCase
+        };
+
+        string json = JsonSerializer.Serialize(findings, options);
+        Console.WriteLine(json);
+
+        return 0;
+    }
+
+    Console.WriteLine($"Аналіз папки: {projectPath}");
+    Console.WriteLine();
 
     if (findings.Count == 0)
     {
