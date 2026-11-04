@@ -1,5 +1,11 @@
 # Історія змін
 
+## 2026-11-04 — mixed-root fixture перевірено
+
+- Правильне розміщення package.json/requirements.txt/pom.xml/README підтверджене inventory; власник надав output трьох очікуваних hints.
+- Refactor commit c863670 підтверджено local log. Fixture ще untracked.
+- Наступний крок — optional JSON output без зміни discovery rules; поки це навчальна інструкція, code не змінювався.
+
 ## 2026-11-04 — refactor перевірено вручну
 
 - Власник виправив List element type; valid/missing/nonexistent/no-manifest cases повторно дали очікуваний output після refactor.

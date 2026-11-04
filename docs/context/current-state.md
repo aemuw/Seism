@@ -14,7 +14,8 @@
 - Власник створив console project `spikes/Seism.Discovery.Spike` на net10.0 і замінив template на root-only manifest scanner. Read-only перевірка Program.cs підтвердила args/path checks, filename rules, evidence output та IOException/UnauthorizedAccessException handling. Поточна гілка — `first-discovery-spike`, scanner committed у `5655c30` (`feat: add initial manifest discovery spike`).
 - Власник надав output чотирьох перевірок після refactor: valid C# project знайдено, missing argument показує usage, nonexistent folder дає помилку, root Seism дає no-manifest message. Це manual user-reported verification, не automated suite; числові exit codes окремо не виміряні.
 - Є `docs/planning/development-roadmap.md`: повна карта E00–E18. Roadmap/docs committed у `b55b244`; власник повідомив про push. Read-only перевірка показала clean `first-discovery-spike...origin/first-discovery-spike` до поточної правки docs. PR/merge поки не робимо за поточною домовленістю.
-- E02 refactor внесений власником: TechnologyFinding.cs/DiscoveryScanner.cs створено, Program.cs викликає scanner. Mismatch `List<Technology>` виправлено власником на `List<TechnologyFinding>`; read-only перевірка коду та його наступні outputs підтверджують виправлення compile error. Refactor ще не committed на момент перевірки.
+- E02 refactor внесений власником: TechnologyFinding.cs/DiscoveryScanner.cs створено, Program.cs викликає scanner; mismatch List type виправлено. Refactor committed у `c863670`, local branch tracking без ahead/behind до поточних docs changes.
+- Fixture `tests/fixtures/discovery/mixed-root` створена власником: package.json/requirements.txt/pom.xml/README. Спочатку files лежали на рівень вище; після перенесення власник надав output усіх трьох hints JS/TS/JVM/Python із відповідними filenames. Read-only inventory підтвердив правильне розташування. Fixture поки untracked; це filename inputs, не running polyglot system.
 - Власник окремо попросив враховувати async/await у подальшій розробці; правило appropriate async I/O/CancellationToken додано в AGENTS.md і collaboration. Filename-only scanner поки використовує synchronous enumeration API.
 
 ## Ще не зроблено
@@ -50,10 +51,10 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
-1. Переглянути й commit перевірений refactor з актуальними docs/AGENTS; залишитися в first-discovery-spike, без PR/merge.
-2. Власнику створити tiny fixture `tests/fixtures/discovery/mixed-root`: package.json, requirements.txt, pom.xml, README з поясненням filename-only scope. Це inputs, не executable polyglot system; package installation/build не потрібні.
-3. Запуск root scanner на fixture має дати три ecosystem hints з filename evidence; порядок не гарантований. Поки нових fixture files у цьому кроці помічник не створював, результати не перевірені.
-4. Після цього structured JSON output/читання manifests і bounded traversal за roadmap. Native/fault execution ще не починаємо. Manifest hint не дорівнює runtime dependency.
+1. Commit fixture з оновленими docs; залишитися у first-discovery-spike, без PR/merge.
+2. Додати за навчальною інструкцією CLI syntax `<path> [--json]` через System.Text.Json: pure array у stdout, errors у stderr, звичайний output зберегти. Це ще planned; Program.cs під час read-only перевірки має лише один path argument.
+3. Перевірити normal fixture, JSON fixture (3 findings), empty JSON (`[]` на root Seism), missing/invalid argument і nonexistent path. Для capture JSON після build використовувати no-build mode, щоб compiler output не змішувався з даними.
+4. Потім читання supported manifests і bounded traversal за roadmap; native/fault execution ще не починаємо. Manifest hint не дорівнює runtime dependency.
 
 ## Відкриті питання
 
