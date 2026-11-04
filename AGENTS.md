@@ -26,6 +26,7 @@
 - Docker може бути у тестованому проєкті, але не є обов’язковим. Власна container infrastructure Seism не дорівнює вимозі containerize target.
 - Не обіцяти всіх мов/стеків без налаштувань. Розділяти detection, discovery, injection, telemetry і deep source analysis.
 - Не додавати Redis, RabbitMQ, microservices, K8s чи AI до ядра без конкретної необхідності.
+- Враховувати async/await для операцій із підтримуваним async I/O (HTTP, DB, agent communication, читання вмісту файлів), передавати CancellationToken у довгих operations. Не створювати удавану асинхронність через async без await/Task.FromResult або автоматичний Task.Run для кожного методу; синхронні filesystem enumeration APIs і CPU analysis потребують окремого execution/cancellation рішення.
 - AI не є джерелом фактичної архітектури, verdict або дозволу на ін’єкцію.
 - Production/Unknown targets заблоковані; explicit allowlist, ownership, bounded fault, cleanup і журнал є частиною дизайну.
 - Невідомі дані не позначати як healthy/Passed. Причинність не доводиться самою кореляцією.

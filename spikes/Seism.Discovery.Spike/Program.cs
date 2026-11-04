@@ -1,4 +1,6 @@
-﻿if (args.Length != 1)
+﻿using Seism.Discovery.Spike;
+
+if (args.Length != 1)
 {
     Console.Error.WriteLine(
         "Вкажи один аргумент: шлях до папки проєкту.");
@@ -16,44 +18,28 @@ if (!Directory.Exists(projectPath))
     return 2;
 }
 
-try 
+try
 {
     projectPath = Path.GetFullPath(projectPath);
 
     Console.WriteLine($"Аналіз папки: {projectPath}");
     Console.WriteLine();
 
-    bool foundAny = false;
+    var scanner = new DiscoveryScanner();
+    IReadOnlyList<TechnologyFinding> findings =
+        scanner.Scan(projectPath);
 
-    foreach (string filePath in Directory.EnumerateFiles(projectPath))
+    if (findings.Count == 0)
     {
-        string fileName = Path.GetFileName(filePath);
-        string normalizedName = fileName.ToLowerInvariant();
-
-        string? technology = normalizedName switch
-        {
-            var name when name.EndsWith(".csproj") => ".NET / C#",
-            "package.json" => "JavaScript / TypeScript ecosystem",
-            "pyproject.toml" or "requirements.txt" => "Python ecosystem",
-            "pom.xml" or "build.gradle" or "build.gradle.kts" => "JVM ecosystem",
-            _ => null
-        };
-
-        if (technology is null)
-        {
-            continue;
-        }
-
-        Console.WriteLine($"Знайдено ознаку: {technology}");
-        Console.WriteLine($"Джерело: {fileName}");
-        Console.WriteLine();
-
-        foundAny = true;
+        Console.WriteLine(
+            "Підтримуваних manifest-файлів у корені папки не знайдено.");
     }
 
-    if (!foundAny)
+    foreach (TechnologyFinding finding in findings)
     {
-        Console.WriteLine("Підтримуваних manifest-файлів у корені папки не знайдено.");
+        Console.WriteLine($"Знайдено ознаку: {finding.Technology}");
+        Console.WriteLine($"Джерело: {finding.EvidencePath}");
+        Console.WriteLine();
     }
 
     return 0;

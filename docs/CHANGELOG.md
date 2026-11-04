@@ -1,5 +1,23 @@
 # Історія змін
 
+## 2026-11-04 — refactor перевірено вручну
+
+- Власник виправив List element type; valid/missing/nonexistent/no-manifest cases повторно дали очікуваний output після refactor.
+- Current-state/backlog/roadmap актуалізовано; наступні кроки — refactor commit і mixed-root fixture для ще трьох ecosystem hints.
+- Product code/fixture files у цьому кроці помічником не змінювалися, numeric exit codes окремо не виміряні.
+
+## 2026-11-04 — diagnosis refactor і async правило
+
+- Read-only перевірка знайшла причину CS0246/CS1503: `List<Technology>` замість `List<TechnologyFinding>` у введеному scanner. Надано одно-рядкове виправлення для власника; application code помічником не змінювався.
+- Зафіксовано прохання враховувати appropriate async/await/CancellationToken; не підміняти async механічним Task.Run.
+- Refactor поки build-failed, успіх повторних запусків не заявляється.
+
+## 2026-11-04 — фіксація scanner і наступний refactor
+
+- Перевірено scanner commit `5655c30`, roadmap/docs commit `b55b244` і branch tracking; власник підтвердив push.
+- Наступний крок: TechnologyFinding + DiscoveryScanner, без зміни root-only scope; навчальна інструкція, не виконана реалізація.
+- PR/merge відкладаються; product code цим кроком не змінено.
+
 ## 2026-11-04 — перша поведінка Discovery Spike
 
 - Власник реалізував root-only manifest hints із path/args validation і evidence filename.

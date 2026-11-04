@@ -28,11 +28,11 @@
 - [x] Git/IDE, .NET SDK 10.0.403 підтверджений власником.
 - [x] GitHub aemuw/Seism, local origin; гілка `first-discovery-spike`.
 - [x] `spikes/Seism.Discovery.Spike` на net10.0, template Program.cs; власник підтвердив `Hello, World!`.
-- [x] Root-only filename scanner реалізовано; власник підтвердив valid C# folder, missing argument і nonexistent root.
-- [ ] E01 ще потребує no-manifest check і фіксації результату commit-ом; інші ecosystem rules/exit codes ще не перевірені запуском.
+- [x] Root-only scanner реалізовано, E01 code committed; після E02 refactor власник підтвердив valid C# folder, missing argument, nonexistent root і no-manifest outputs.
+- [x] TechnologyFinding/DiscoveryScanner відділено від Program.cs; compile mismatch виправлено власником. Refactor commit і mixed-root fixture — наступні; інші ecosystem rules/exit codes запуском ще не перевірені.
 - [ ] Live targets, telemetry, graph, Agent, faults, web UI — ще немає.
 
-**Поточне місце: E01, завершення першого read-only scanner.** Цей console spike не є Agent і ще не виконує chaos tests.
+**Поточне місце: E02, структурований scanner і підготовка mixed-root fixture.** Цей console spike не є Agent і ще не виконує chaos tests.
 
 ## 3. Фінальний користувацький цикл
 
@@ -108,7 +108,7 @@ Milestones не є мікросервісами. На кожному залиш�
 - [x] Filenames тільки в корені, без recursion/source execution — підтверджено читанням коду.
 - [x] Filename rules для `.csproj`, `package.json`, Python/JVM manifests реалізовані; запуском підтверджено лише C# case.
 - [x] Technology hint + evidence filename виводяться для знайденого `.csproj`.
-- [ ] No-manifest branch реалізована, але потребує фактичного запуску.
+- [x] No-manifest branch перевірена власником запуском на repository root після refactor.
 
 **Вивчаємо:** args, типи/змінні, conditions/loops, file API, exceptions, exit codes, top-level statements.
 

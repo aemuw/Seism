@@ -11,9 +11,11 @@
 - Власник встановив .NET SDK 10.0.403 і надав вивід перевірки; SDK 9 залишився поруч.
 - Git ініціалізовано власником. Read-only перевірка показала чисту `main`, tracking `origin/main` і origin `https://github.com/aemuw/Seism.git` до поточних правок документації. Вміст remote зараз не перевірявся.
 - За новою вимогою скорочено головний README до задуму продукту, назви гілок у правилах/прикладах задаються без префікса інструмента.
-- Власник створив console project `spikes/Seism.Discovery.Spike` на net10.0 і замінив template на root-only manifest scanner. Read-only перевірка Program.cs підтвердила args/path checks, filename rules, evidence output та IOException/UnauthorizedAccessException handling. Поточна гілка — `first-discovery-spike`, spikes поки untracked.
-- Власник надав фактичний output трьох перевірок: `.csproj` у valid project folder знайдено; missing argument показує usage; nonexistent folder дає зрозумілу помилку. Це manual user-reported verification, не automated test suite. Exit codes і no-manifest case ще не підтверджені запуском.
-- Є `docs/planning/development-roadmap.md`: повна карта E00–E18 з milestones, навчальними темами й gates. Поточний етап E01: scanner реалізовано, до закриття лишився no-manifest check і meaningful commit.
+- Власник створив console project `spikes/Seism.Discovery.Spike` на net10.0 і замінив template на root-only manifest scanner. Read-only перевірка Program.cs підтвердила args/path checks, filename rules, evidence output та IOException/UnauthorizedAccessException handling. Поточна гілка — `first-discovery-spike`, scanner committed у `5655c30` (`feat: add initial manifest discovery spike`).
+- Власник надав output чотирьох перевірок після refactor: valid C# project знайдено, missing argument показує usage, nonexistent folder дає помилку, root Seism дає no-manifest message. Це manual user-reported verification, не automated suite; числові exit codes окремо не виміряні.
+- Є `docs/planning/development-roadmap.md`: повна карта E00–E18. Roadmap/docs committed у `b55b244`; власник повідомив про push. Read-only перевірка показала clean `first-discovery-spike...origin/first-discovery-spike` до поточної правки docs. PR/merge поки не робимо за поточною домовленістю.
+- E02 refactor внесений власником: TechnologyFinding.cs/DiscoveryScanner.cs створено, Program.cs викликає scanner. Mismatch `List<Technology>` виправлено власником на `List<TechnologyFinding>`; read-only перевірка коду та його наступні outputs підтверджують виправлення compile error. Refactor ще не committed на момент перевірки.
+- Власник окремо попросив враховувати async/await у подальшій розробці; правило appropriate async I/O/CancellationToken додано в AGENTS.md і collaboration. Filename-only scanner поки використовує synchronous enumeration API.
 
 ## Ще не зроблено
 
@@ -48,9 +50,10 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
-1. Запустити root-only scanner на корені Seism (`-- .`): там немає supported root manifests, `.csproj` знаходиться глибше. Очікується no-manifest message без recursion.
-2. Переглянути й commit pending roadmap/docs окремо від scanner code; перевірити, що bin/obj ігноруються. Commit/push виконує власник.
-3. Після фіксації E01 перейти до E02: structured TechnologyFinding і відділення scan від Console output. Manifest hint не дорівнює runtime dependency.
+1. Переглянути й commit перевірений refactor з актуальними docs/AGENTS; залишитися в first-discovery-spike, без PR/merge.
+2. Власнику створити tiny fixture `tests/fixtures/discovery/mixed-root`: package.json, requirements.txt, pom.xml, README з поясненням filename-only scope. Це inputs, не executable polyglot system; package installation/build не потрібні.
+3. Запуск root scanner на fixture має дати три ecosystem hints з filename evidence; порядок не гарантований. Поки нових fixture files у цьому кроці помічник не створював, результати не перевірені.
+4. Після цього structured JSON output/читання manifests і bounded traversal за roadmap. Native/fault execution ще не починаємо. Manifest hint не дорівнює runtime dependency.
 
 ## Відкриті питання
 
