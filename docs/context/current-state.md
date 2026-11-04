@@ -16,12 +16,15 @@
 - Є `docs/planning/development-roadmap.md`: повна карта E00–E18. Roadmap/docs committed у `b55b244`; власник повідомив про push. Read-only перевірка показала clean `first-discovery-spike...origin/first-discovery-spike` до поточної правки docs. PR/merge поки не робимо за поточною домовленістю.
 - E02 refactor внесений власником: TechnologyFinding.cs/DiscoveryScanner.cs створено, Program.cs викликає scanner; mismatch List type виправлено. Refactor committed у `c863670`, local branch tracking без ahead/behind до поточних docs changes.
 - Fixture `tests/fixtures/discovery/mixed-root` створена власником: package.json/requirements.txt/pom.xml/README. Після виправлення розташування він надав output трьох hints; fixture committed у `4bbc21c`. Це filename inputs, не running polyglot system.
-- Program.cs підтримує `<path> [--json]`: System.Text.Json, camelCase/indented array, human output окремо, errors у stderr. Реалізацію прочитано; власник коротко підтвердив попередні normal/JSON/empty перевірки без окремого transcript. JSON change поки uncommitted; зовнішній parser/exit-code checks ще не виконані.
+- Program.cs підтримує `<path> [--json]`: System.Text.Json, camelCase/indented array, human output окремо, errors у stderr. Власник підтвердив normal/JSON/empty cases і успішний external Node JSON.parse після виправлення quoting у Git Bash. JSON feature committed у `5c1caa5`; numeric exit-code checks ще окремо не виконані.
 - Власник окремо попросив враховувати async/await у подальшій розробці; правило appropriate async I/O/CancellationToken додано в AGENTS.md і collaboration. Filename-only scanner поки використовує synchronous enumeration API.
+- Recursive scanner і ScanOptions тепер у project directory; власник коротко підтвердив успіх попередніх запусків nested/exclusion і mixed-root JSON після виправлення location. Detailed output не наданий; depth/entries/cancel behavior ще не перевірено tests. Root-only scope з цього етапу замінений recursive scope.
+
+- Створено `tests/Seism.Discovery.Spike.Tests` із reference до spike та п'ятьма xUnit regression tests: nested/exclusions, entry limit, depth 0/1, canceled token. Файли перевірено читанням; власник коротко підтвердив успішний запуск. Помічник test runner не запускав, докладного output немає.
 
 ## Ще не зроблено
 
-- Є початковий root-only discovery spike; recursive scan/framework/package parsing та інші ecosystem rules runtime-перевірками ще не підтверджені. Основний solution, React app, migrations і CI workflow відсутні.
+- Є bounded recursive filename discovery spike з JSON output і regression tests. Читання вмісту manifests/framework detection ще не реалізовані. Основний solution, React app, migrations і CI workflow відсутні.
 - Fault/telemetry/native recovery spikes ще не виконані; початковий filename scan не є architecture discovery або resilience experiment.
 - Поточні зміни README/docs не committed і не pushed цим помічником. Нову гілку в цьому кроці не створено.
 - Інші application dependencies ще не встановлювалися в межах роботи помічника.
@@ -52,10 +55,10 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
-1. Зберегти pure JSON fixture scan у ignored `work/discovery-result.json` через shell redirect і no-build mode; зовнішнім Node JSON.parse перевірити array та length 3. Це наступна навчальна перевірка, ще не виконана помічником/не підтверджена власником.
-2. Зафіксувати JSON change з docs комітом; PR/merge наразі не робити.
-3. Далі bounded traversal із exclusions/cancellation у потрібному обсязі й читання supported manifests. Для file content читання використовувати appropriate async API; enumeration не робити fake async.
-4. Missing/invalid flags/exit codes ще потребують явних перевірок; native/fault execution поки не починаємо. Manifest hint не дорівнює runtime dependency.
+1. Зафіксувати bounded recursion, ScanOptions, regression tests і актуальні docs окремим commit; push виконує власник.
+2. Рекомендована межа `first-discovery-spike`: поточний filename discovery + JSON + bounded traversal + regression tests, потім коротка фінальна перевірка та PR/merge за рішенням власника. Наразі PR/merge не виконувати.
+3. Читання package.json/framework detection через async I/O рекомендується винести в наступну гілку, щоб spike не розростався без кінцевої межі. Це пропозиція, ще не виконана зміна Git.
+4. Reparse-point behavior і CLI invalid flags/exit codes ще окремі pending checks. Поточний spike не є architecture graph або resilience testing engine.
 
 ## Відкриті питання
 

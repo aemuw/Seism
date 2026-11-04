@@ -2,35 +2,122 @@ namespace Seism.Discovery.Spike;
 
 public sealed class DiscoveryScanner
 {
-    public IReadOnlyList<TechnologyFinding> Scan(string projectPath)
-    {
-        var findings = new List<TechnologyFinding>();
-        
-        foreach (string filePath in Directory.EnumerateFiles(projectPath))
+    private static readonly HashSet<string> ExcludedDirectories =
+        new(StringComparer.OrdinalIgnoreCase)
         {
-            string fileName = Path.GetFileName(filePath);
-            string normalizedName = fileName.ToLowerInvariant();
+            ".git",
+            "bin",
+            "obj",
+            "node_modules",
+            ".venv",
+            "dist",
+            "work"
+        };
 
-            string? technology = normalizedName switch
-            {
-                var name when name.EndsWith(".csproj") => ".NET / C#",
-                "package.json" => "JavaScript / TypeScript ecosystem",
-                "pyproject.toml" or "requirements.txt" => "Python ecosystem",
-                "pom.xml" or "build.gradle" or "build.gradle.kts"
-                    => "JVM ecosystem",
-                _ => null
-            };
-            
-            if (technology is null)
-            {
-                continue;
-            }
+    public IReadOnlyList<TechnologyFinding> Scan(
+        string projectPath,
+        ScanOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        options ??= new ScanOptions();
 
-            string evidencePath = Path.GetRelativePath(projectPath, filePath);
+        ArgumentOutOfRangeException.ThrowIfNegative(options.MaxDepth);
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(options.MaxEntries);
 
-            findings.Add(new TechnologyFinding(technology, evidencePath));
+        string rootPath = Path.GetFullPath(projectPath);
+
+        if (!Directory.Exists(rootPath))
+        {
+            throw new DirectoryNotFoundException(
+                $"Папка не існує або недоступна: {rootPath}");
         }
 
-        return findings;
+        if ((File.GetAttributes(rootPath) & FileAttributes.ReparsePoint) != 0)
+        {
+            throw new IOException(
+                "Коренева папка не повинна бути символічним посиланням.");
+        }
+
+        var findings = new List<TechnologyFinding>();
+        int visitedEntries = 0;
+
+        VisitDirectory(rootPath, depth: 0);
+
+        return findings
+            .OrderBy(
+                finding => finding.EvidencePath,
+                StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        void VisitDirectory(string directoryPath, int depth)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            foreach (string entryPath in
+                     Directory.EnumerateFileSystemEntries(directoryPath))
+            {
+                cancellationToken.ThrowIfCancellationRequested();
+
+                visitedEntries++;
+
+                if (visitedEntries > options.MaxEntries)
+                {
+                    throw new IOException(
+                        $"Перевищено ліміт елементів: {options.MaxEntries}.");
+                }
+
+                FileAttributes attributes = File.GetAttributes(entryPath);
+
+                if ((attributes & FileAttributes.ReparsePoint) != 0)
+                {
+                    continue;
+                }
+
+                string entryName = Path.GetFileName(entryPath);
+
+                if ((attributes & FileAttributes.Directory) != 0)
+                {
+                    if (ExcludedDirectories.Contains(entryName))
+                    {
+                        continue;
+                    }
+
+                    if (depth >= options.MaxDepth)
+                    {
+                        throw new IOException(
+                            $"Перевищено глибину обходу: {options.MaxDepth}.");
+                    }
+
+                    VisitDirectory(entryPath, depth + 1);
+                    continue;
+                }
+
+                string? technology = DetectTechnology(entryName);
+
+                if (technology is null)
+                {
+                    continue;
+                }
+
+                string evidencePath =
+                    Path.GetRelativePath(rootPath, entryPath);
+
+                findings.Add(
+                    new TechnologyFinding(technology, evidencePath));
+            }
+        }
+    }
+
+    private static string? DetectTechnology(string fileName)
+    {
+        return fileName.ToLowerInvariant() switch
+        {
+            var name when name.EndsWith(".csproj") => ".NET / C#",
+            "package.json" => "JavaScript / TypeScript ecosystem",
+            "pyproject.toml" or "requirements.txt" => "Python ecosystem",
+            "pom.xml" or "build.gradle" or "build.gradle.kts"
+                => "JVM ecosystem",
+            _ => null
+        };
     }
 }

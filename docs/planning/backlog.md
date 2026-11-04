@@ -22,7 +22,10 @@
 - [x] E02: TechnologyFinding/DiscoveryScanner, CLI/output окремо; mismatch type виправлено, refactor працює за manual runs власника.
 - [x] Refactor committed у c863670; mixed-root fixture створена, власник підтвердив усі три JS/TS/Python/JVM hints.
 - [x] Fixture committed у 4bbc21c; --json реалізовано в Program.cs, власник підтвердив normal/JSON/empty сценарії коротким повідомленням.
-- [ ] JSON capture/external parse, explicit invalid-flag/exit-code checks, commit JSON change.
+- [x] Власник підтвердив JSON capture/external parse; JSON feature committed у 5c1caa5.
+- [x] Recursive discovery/ScanOptions реалізовані власником; nested/exclusion/mixed-root запуск коротко підтверджений після виправлення file location. Це manual confirmation, не повна limit/cancel verification.
+- [x] Створено xUnit project із 5 recursion/limit/cancel regression tests; власник коротко підтвердив успішний запуск, test output помічником не перевірений.
+- [ ] Explicit invalid-flag/exit-code та traversal limit/cancel checks.
 - [ ] Невеликий погоджений spike plan: files, commands, expected outputs, no enterprise scaffold.
 - [ ] Docker/Compose demo з керованим route, OTel identity, baseline/fault/recovery.
 - [ ] Redis latency 2000 ms: effect receipt, actual metric/trace evidence, owned restore.

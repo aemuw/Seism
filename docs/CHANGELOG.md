@@ -1,5 +1,26 @@
 # Історія змін
 
+## 2026-11-04 — regression tests і рекомендована межа першої гілки
+
+- Прочитано xUnit project і п'ять filesystem regression tests; власник підтвердив успіх запуску, помічник runner не запускав.
+- Current-state/backlog актуалізовано. Рекомендовано завершувати first-discovery-spike після фіксації поточного scope та фінальної перевірки; package.json parsing винести в наступну гілку. PR/merge/commit/push не виконувалися.
+
+## 2026-11-04 — recursion manual confirmation, regression tests planned
+
+- Власник підтвердив роботу recursive scanner після переміщення ScanOptions.cs; files прочитано. Limits/cancellation ще не позначаються перевіреними.
+- Наступний крок — xUnit project з 5 behavior tests на real temporary filesystem. Тести/залежності помічник не створював і не запускав.
+
+## 2026-11-04 — diagnosis ScanOptions location
+
+- Recursive scanner внесено власником, але ScanOptions.cs лежить у spikes/ замість project directory; причина CS0246 встановлена read-only inventory.
+- Запуск --no-build після failed build використав попередній binary, тому recursion не позначена verified. Надано шлях переміщення й звичайний run для rebuild; product files помічником не змінено.
+
+## 2026-11-04 — JSON підтверджено, план bounded traversal
+
+- Власник підтвердив external JSON parse і commit; local log показав JSON commit 5c1caa5.
+- Наступна інструкція: ScanOptions MaxDepth=10/MaxEntries=10000, recursive exclusions/reparse skipping/cancellation і deterministic paths. Implementation/verification ще pending.
+- Для Git Bash JavaScript з ! передавати через single-quoted command argument. Нічого не змінювати в global history expansion settings заради перевірки.
+
 ## 2026-11-04 — JSON режим реалізовано власником
 
 - Прочитано Program.cs із --json/System.Text.Json; власник підтвердив попередні normal/JSON/empty сценарії.
