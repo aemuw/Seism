@@ -60,7 +60,8 @@ Docker version commands повернули warning про відмову дос�
 3. Analyzer повертає назви знайдених технологій; scanner надалі додаватиме relative EvidencePath. Package declaration — hint, не runtime proof. Початковий scope — dependencies; devDependencies розглянути окремо.
 4. Reparse-point behavior і CLI invalid flags/exit codes ще окремі pending checks. Поточний spike не є architecture graph або resilience testing engine.
 5. Negative cases (без Express / лише devDependencies), pre-canceled token і valid JSON понад 1 MiB додані власником. Помічник перевірив red run: 9 passed, 1 failed (size limit). Після bounded async reader до 1 MiB + 1 byte власник коротко підтвердив успіх; detailed green output не надано. 1 MiB — політика spike, не npm restriction.
-6. Наступна інструкція — tests для exact 1 MiB acceptance та invalid JSON shape (root array, dependencies=null, express=null) з JsonException. Contract validation та CLI integration ще не реалізовані; результат нових tests pending.
+6. Власник підтвердив expected red run для invalid shape, потім отримав validation implementation і commit instructions. Локальний log показує e5bd205 (`feat: add bounded async package.json analyzer`), робоче дерево чисте до цієї правки docs. Detailed green test output не надано.
+7. Власник реалізував ScanAsync enrichment поверх filename-only Scan та CLI await/catch JsonException. Після виправлення залишеної заглушки помічник повторив suite з --no-restore: усі 15 tests passed. Integration test підтверджує ecosystem + Express із relative evidence та exclusion node_modules. Окремі CLI normal/JSON runs ще не підтверджені. Некоректний JSON поки fail-fast із evidence path, не silent partial success. Наступне — commit integration, потім CLI checks перед PR/merge.
 
 ## Відкриті питання
 

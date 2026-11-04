@@ -1,5 +1,25 @@
 # Історія змін
 
+## 2026-11-05 — ScanAsync integration: 15 tests passed
+
+- Власник замінив stub; помічник запустив suite з --no-restore: 15 passed, 0 failed.
+- CLI викликає ScanAsync і обробляє JsonException; прибрано trailing whitespace у Program.cs. Окремі CLI normal/JSON runs ще pending. Рекомендовано integration commit; PR/merge не виконувалися.
+
+## 2026-11-05 — diagnosis: ScanAsync лишився заглушкою
+
+- Після повідомлення власника про failure прочитано scanner/Program і повторено suite: 14 passed, 1 failed із NotImplementedException.
+- Program уже викликає await ScanAsync і обробляє JsonException, але тіло ScanAsync усе ще throw new NotImplementedException. Надано точну заміну методу; виправлення власником і green run ще pending.
+
+## 2026-11-05 — ScanAsync red перевірено, надано integration implementation
+
+- Помічник запустив test suite з --no-restore: 14 passed, 1 failed через NotImplementedException у ScanAsync — очікувана причина.
+- Надано ScanAsync enrichment із evidence/sorting/cancellation та CLI await/JsonException handling. Некоректний manifest поки припиняє scan, без часткового success output. Власник ще має внести код і виконати green/CLI checks.
+
+## 2026-11-05 — analyzer committed, підготовка integration test
+
+- Local log підтвердив e5bd205 з package.json analyzer, поточна гілка manifest-analysis.
+- Надано test-first контракт ScanAsync для ecosystem + Express із relative evidence та excluded invalid manifest. Stub/test ще вносить власник, CLI не змінено.
+
 ## 2026-11-05 — bounded reader підтверджено власником
 
 - Власник коротко підтвердив успіх попереднього кроку; detailed green output не надано.

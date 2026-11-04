@@ -1,3 +1,5 @@
+using System.Text.Json;
+
 namespace Seism.Discovery.Spike;
 
 public sealed class DiscoveryScanner
@@ -106,6 +108,70 @@ public sealed class DiscoveryScanner
                     new TechnologyFinding(technology, evidencePath));
             }
         }
+    }
+
+    public async Task<IReadOnlyList<TechnologyFinding>> ScanAsync(
+        string projectPath,
+        ScanOptions? options = null,
+        CancellationToken cancellationToken = default)
+    {
+        string rootPath = Path.GetFullPath(projectPath);
+
+        IReadOnlyList<TechnologyFinding> manifestFindings =
+            Scan(rootPath, options, cancellationToken);
+
+        var findings = manifestFindings.ToList();
+        var analyzer = new PackageJsonAnalyzer();
+
+        foreach (TechnologyFinding finding in manifestFindings)
+        {
+            cancellationToken.ThrowIfCancellationRequested();
+
+            string fileName = Path.GetFileName(finding.EvidencePath);
+
+            if (!string.Equals(
+                    fileName,
+                    "package.json",
+                    StringComparison.OrdinalIgnoreCase))
+            {
+                continue;
+            }
+
+            string manifestPath =
+                Path.Combine(rootPath, finding.EvidencePath);
+
+            IReadOnlyList<string> technologies;
+
+            try
+            {
+                technologies = await analyzer.AnalyzeAsync(
+                    manifestPath,
+                    cancellationToken);
+            }
+            catch (JsonException exception)
+            {
+                throw new JsonException(
+                    $"Некоректний manifest '{finding.EvidencePath}': "
+                    + exception.Message,
+                    exception);
+            }
+
+            foreach (string technology in technologies)
+            {
+                findings.Add(new TechnologyFinding(
+                    technology,
+                    finding.EvidencePath));
+            }
+        }
+
+        return findings
+            .OrderBy(
+                finding => finding.EvidencePath,
+                StringComparer.OrdinalIgnoreCase)
+            .ThenBy(
+                finding => finding.Technology,
+                StringComparer.OrdinalIgnoreCase)
+            .ToArray();
     }
 
     private static string? DetectTechnology(string fileName)
