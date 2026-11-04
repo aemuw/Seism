@@ -2,6 +2,15 @@
 
 Статус: навчальний throwaway spike, погоджений власником у чаті; код власник вносить поетапно. Це початок E03, не завершення його telemetry/native recovery gates.
 
+## Підтверджені результати 2026-11-05
+
+- Stub і Demo API baseline: live HTTP 200 та очікувані JSON bodies перевірені власником і помічником.
+- Manual outage: health DemoApi=200, quote=504; після restart stub quote=200 без restart DemoApi.
+- Bounded synthetic HTTP fault: stub=500, quote=502, після expiry quote=200.
+- Runner user output: 3 baseline 200 → verified stub 500 → downstream 502 → recovery 200 → reset success → exit 0.
+- Ctrl+C user output: canceled під час recovery → reset success → exit 130; наступний quote=200.
+- Не перевірені crash/cleanup-failure/recovery-timeout cases, exact recovery time; немає OTel, structured report, architecture graph або native process ownership. Ця гілка — завершений tiny HTTP spike, не весь E03.
+
 ## Мінімальний сценарій
 
 Два ASP.NET Core застосунки на loopback без обов'язкового Docker:

@@ -55,6 +55,8 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
+Cancellation user-verified: власник перервав Runner після двох recovery 502 probes, отримав «Запуск скасовано», Cleanup succeeded і exit 130. Наступний quote повернув 200. Другий echo показав 0, бо попередній echo завершився успішно, не через зміну коду Runner. Cleanup path при Ctrl+C підтверджений для цього запуску; exact early-restoration time не виміряно. Наступне — docs commit і завершення failure-observation-spike через PR/merge власником, потім structured experiment observations/report. Timeout/cleanup-failure/crash cases й повний E03 з OTel/native ownership лишаються pending.
+
 Full-cycle Runner user-verified: власник надав повний output baseline 3×200 → activation → stub 500 → DemoApi 502 → recovery probes 502, потім 200 → Cleanup succeeded → Experiment passed, exit 0. Один позитивний запуск доведено; cancellation/failure cleanup, recovery timeout і missing-service cases ще не перевірені. Poll interval 1s не дає точного recovery latency; дані status/time-to-headers поки лише в console, structured report відсутній. Наступне — commit Runner/docs, потім перевірка cancellation cleanup і збереження observations. Це tiny local HTTP spike, не завершений E03/Agent/OTel.
 
 Runner baseline: власник надав output трьох HTTP 200 (42.8/1.3/0.6 ms до headers), exit 0. Наступна інструкція — повний tiny runner baseline → activation → stub 500 → DemoApi 502 → polling recovery → finally reset із незалежним 5s token. Fault intent відмічається перед POST, cleanup failure дає окремий nonzero outcome. Stub має спільний global fault state: лише один локальний експеримент одночасно, без session ownership; це не production/Agent guarantee. Код та full-cycle run ще pending.

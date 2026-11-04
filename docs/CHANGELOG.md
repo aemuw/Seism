@@ -1,5 +1,11 @@
 # Історія змін
 
+## 2026-11-05 — Ctrl+C cleanup user-verified, підготовка PR
+
+- User output: Ctrl+C під час recovery, canceled message, cleanup succeeded, exit 130; наступний quote=200.
+- Повторний echo повернув 0 від попереднього echo, не від Runner. Exact early recovery timing не виміряно.
+- Поточний tiny HTTP spike готовий до завершення окремої гілки; OTel, structured report і Agent/crash guarantees ще не реалізовані.
+
 ## 2026-11-05 — автоматичний fault/observe/recovery cycle user-verified
 
 - User output: baseline 3×200, injected stub 500, downstream 502, recovery polling до 200, cleanup succeeded, experiment passed, exit 0.
