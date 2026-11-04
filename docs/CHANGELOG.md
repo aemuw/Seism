@@ -1,5 +1,64 @@
 # Історія змін
 
+## 2026-11-05 — Ctrl+C cleanup user-verified, підготовка PR
+
+- User output: Ctrl+C під час recovery, canceled message, cleanup succeeded, exit 130; наступний quote=200.
+- Повторний echo повернув 0 від попереднього echo, не від Runner. Exact early recovery timing не виміряно.
+- Поточний tiny HTTP spike готовий до завершення окремої гілки; OTel, structured report і Agent/crash guarantees ще не реалізовані.
+
+## 2026-11-05 — автоматичний fault/observe/recovery cycle user-verified
+
+- User output: baseline 3×200, injected stub 500, downstream 502, recovery polling до 200, cleanup succeeded, experiment passed, exit 0.
+- Один positive run підтверджено; cancellation/error cleanup і structured report залишаються pending. Recovery визначено polling, точний час не виміряно. Production або Agent guarantees не заявляються.
+
+## 2026-11-05 — Runner baseline user-verified, інструкція full cycle
+
+- Власник надав три baseline 200 та exit 0. Часи до headers не є загальним latency benchmark.
+- Надано повний tiny runner із bounded recovery wait та independent cleanup token; full-cycle verification ще pending. Application files змінює власник.
+
+## 2026-11-05 — Runner: інструкція baseline-only
+
+- Надано власнику console scaffold і першу фазу Runner: три GET до DemoApi із status/time-to-headers, timeout і cancellation.
+- Application files помічник не створював. Запуск baseline та automated fault/recovery ще pending.
+
+## 2026-11-05 — HTTP 500 TTL: manual experiment підтверджено
+
+- User curl output: activation=200 (15s), stub=500, DemoApi=502, пізніший quote=200 до explicit reset; reset endpoint=200.
+- Відновлення після expiry спостережено; точний recovery timing не виміряно. Reset викликано вже після expiry, тому early-reset behavior ще не verified.
+- Наступне — commit поточної поведінки, потім повторювані observations phase/status/duration; OTel і Agent ще відсутні.
+
+## 2026-11-05 — manual recovery підтверджено, наступне HTTP 500 TTL
+
+- Власник підтвердив recovery без restart DemoApi; live curl помічника отримав quote=200 з очікуваною ціною.
+- Надано наступний код stub для bounded HTTP 500 на 15s і explicit reset. Monotonic deadline й atomic access; health лишається liveness. Новий fault код/запуск ще pending, не Agent capability.
+
+## 2026-11-05 — outage: спостережено 504 замість очікуваного 502
+
+- User output: health=200, quote=504 із timeout response під час stop stub.
+- Direct curl до stub не встановив connection й завершився приблизно через 2.035s; timeout DemoApi=2s. Connect-failure timing узгоджується з observed timeout, але внутрішню socket cause HttpClient окремо не трасували.
+- Уточнено manual-outage expectation: 502 або 504 залежно від timing, bounded failure при live API. Production code не змінювався, recovery ще pending.
+
+## 2026-11-05 — Demo API baseline підтверджено
+
+- Власник надав 200 output Demo API /health і /api/quote, quote містить price=100/currency=UAH. Помічник також перевірив обидва live endpoints: очікувані JSON bodies і 200.
+- Наступне: commit DemoApi/docs власником, потім ручне зупинення тільки власного stub через Ctrl+C → quote 502 при live health 200 → restart stub → quote 200. Fault/recovery outcome ще не перевірений; це manual experiment, не Agent execution.
+
+## 2026-11-05 — наступний крок: Demo API → Stub
+
+- Stub commit d87172a і tracking origin підтверджено local Git state.
+- Надано власнику DemoApi scaffold/code: named HttpClient, 2s timeout, request cancellation, 502/504 mapping. Це навчальний throwaway spike; product code помічник не створював, запуск і failure behavior ще pending.
+
+## 2026-11-05 — DependencyStub baseline перевірено
+
+- Власник створив minimal web project на net10.0 і надав HTTP output.
+- Помічник перевірив live /health і /api/price на 127.0.0.1:5111: обидва 200, очікувані JSON bodies. Відсутнє health body у скопійованому output не відтворилося.
+- Наступне — commit stub/docs, потім Demo API; faults, telemetry й automation ще не готові.
+
+## 2026-11-05 — PR #2 merged, початок failure/observation spike
+
+- Local main чиста, tracking origin/main; merge d438f7a підтверджено log.
+- За погодженим tiny spike збережено короткий план двох local HTTP targets. Власнику надано перший крок створення DependencyStub; application code помічник не створював, запуск ще pending.
+
 ## 2026-11-05 — CLI перевірено, manifest-analysis готова до PR
 
 - Local log: integration commit 8be72a1. Перевірено human і JSON CLI: Express/ecosystem з одним relative evidence, exit 0.
