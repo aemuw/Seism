@@ -11,11 +11,21 @@
 - Власник встановив .NET SDK 10.0.403 і надав вивід перевірки; SDK 9 залишився поруч.
 - Git ініціалізовано власником. Read-only перевірка показала чисту `main`, tracking `origin/main` і origin `https://github.com/aemuw/Seism.git` до поточних правок документації. Вміст remote зараз не перевірявся.
 - За новою вимогою скорочено головний README до задуму продукту, назви гілок у правилах/прикладах задаються без префікса інструмента.
+- Власник створив console project `spikes/Seism.Discovery.Spike` на net10.0 і замінив template на root-only manifest scanner. Read-only перевірка Program.cs підтвердила args/path checks, filename rules, evidence output та IOException/UnauthorizedAccessException handling. Поточна гілка — `first-discovery-spike`, scanner committed у `5655c30` (`feat: add initial manifest discovery spike`).
+- Власник надав output чотирьох перевірок після refactor: valid C# project знайдено, missing argument показує usage, nonexistent folder дає помилку, root Seism дає no-manifest message. Це manual user-reported verification, не automated suite; числові exit codes окремо не виміряні.
+- Є `docs/planning/development-roadmap.md`: повна карта E00–E18. Roadmap/docs committed у `b55b244`; власник повідомив про push. Read-only перевірка показала clean `first-discovery-spike...origin/first-discovery-spike` до поточної правки docs. PR/merge поки не робимо за поточною домовленістю.
+- E02 refactor внесений власником: TechnologyFinding.cs/DiscoveryScanner.cs створено, Program.cs викликає scanner; mismatch List type виправлено. Refactor committed у `c863670`, local branch tracking без ahead/behind до поточних docs changes.
+- Fixture `tests/fixtures/discovery/mixed-root` створена власником: package.json/requirements.txt/pom.xml/README. Після виправлення розташування він надав output трьох hints; fixture committed у `4bbc21c`. Це filename inputs, не running polyglot system.
+- Program.cs підтримує `<path> [--json]`: System.Text.Json, camelCase/indented array, human output окремо, errors у stderr. Власник підтвердив normal/JSON/empty cases і успішний external Node JSON.parse після виправлення quoting у Git Bash. JSON feature committed у `5c1caa5`; numeric exit-code checks ще окремо не виконані.
+- Власник окремо попросив враховувати async/await у подальшій розробці; правило appropriate async I/O/CancellationToken додано в AGENTS.md і collaboration. Filename-only scanner поки використовує synchronous enumeration API.
+- Recursive scanner і ScanOptions тепер у project directory; власник коротко підтвердив успіх попередніх запусків nested/exclusion і mixed-root JSON після виправлення location. Detailed output не наданий; depth/entries/cancel behavior ще не перевірено tests. Root-only scope з цього етапу замінений recursive scope.
+
+- Створено `tests/Seism.Discovery.Spike.Tests` із reference до spike та п'ятьма xUnit regression tests: nested/exclusions, entry limit, depth 0/1, canceled token. Файли перевірено читанням; власник коротко підтвердив успішний запуск. Помічник test runner не запускав, докладного output немає.
 
 ## Ще не зроблено
 
-- Немає application code, .NET solution, React app, package manifests, migrations чи CI workflow.
-- Не виконано discovery/fault/telemetry spikes. Жодна product capability не позначена verified.
+- Є bounded recursive filename discovery spike з JSON output і regression tests. Читання вмісту manifests/framework detection ще не реалізовані. Основний solution, React app, migrations і CI workflow відсутні.
+- Fault/telemetry/native recovery spikes ще не виконані; початковий filename scan не є architecture discovery або resilience experiment.
 - Поточні зміни README/docs не committed і не pushed цим помічником. Нову гілку в цьому кроці не створено.
 - Інші application dependencies ще не встановлювалися в межах роботи помічника.
 - Методичок і затверджених кафедрою критеріїв у workspace поки немає; academic requirements не підтверджені.
@@ -45,9 +55,10 @@ Docker version commands повернули warning про відмову дос�
 
 ## Найближчий крок власника
 
-1. Переглянути поточні README/docs changes і за потреби commit/push; init/remote add повторювати не потрібно.
-2. Для наступної задачі використовувати гілку `first-discovery-spike` без префікса інструмента.
-3. Разом підготувати мінімальний spike і пояснити кожен крок. Product code і великий solution у поточному кроці не створювалися.
+1. Зафіксувати bounded recursion, ScanOptions, regression tests і актуальні docs окремим commit; push виконує власник.
+2. Рекомендована межа `first-discovery-spike`: поточний filename discovery + JSON + bounded traversal + regression tests, потім коротка фінальна перевірка та PR/merge за рішенням власника. Наразі PR/merge не виконувати.
+3. Читання package.json/framework detection через async I/O рекомендується винести в наступну гілку, щоб spike не розростався без кінцевої межі. Це пропозиція, ще не виконана зміна Git.
+4. Reparse-point behavior і CLI invalid flags/exit codes ще окремі pending checks. Поточний spike не є architecture graph або resilience testing engine.
 
 ## Відкриті питання
 

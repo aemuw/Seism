@@ -25,6 +25,7 @@
 - Значуще рішення — рядок decision log; окремий ADR лише за складного tradeoff.
 - Перед небезпечною mutation/production/external publication потрібен відповідний scope; routine editing у поставленій задачі не потребує десятків повторних підтверджень.
 - При помилці пояснити причину і перевірити виправлення. Не видавати green build за доказ правильної resilience behavior.
+- За прямим нагадуванням власника використовувати async/await у доречних async I/O paths, suffix Async і CancellationToken за відповідними contracts. Не плутати async із parallel execution і не обгортати все автоматично в Task.Run. Чисті перетворення/малий filename scanner можуть залишатися sync; підтримуваний API і execution profile визначають рішення.
 
 ## Дипломні матеріали
 

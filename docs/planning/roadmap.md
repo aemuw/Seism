@@ -1,12 +1,14 @@
 # Roadmap: реалістичний дипломний прототип
 
+Це короткий календарний огляд. **Повна карта E00–E18 із задачами, навчальними темами, milestones і gates — [development-roadmap.md](development-roadmap.md)**. Для вибору наступної роботи читати її та актуальний current-state; цей файл не є твердженням, що підготовку ще не почато.
+
 Оновлено: 2026-11-04. Це estimate, не календарний дедлайн кафедри. Початкове припущення — 24 тижні по 20–25 зосереджених годин; реальний час власника ще невідомий. Native target profile додає scope; компенсуємо шириною функцій, а не мовчазним перевантаженням.
 
 ## Порядок до програмування
 
-1. Portable docs і структура — поточний етап.
-2. .NET 10 SDK, перевірка Git/IDE; GitHub empty repo + перший docs commit.
-3. Разом пояснити й узгодити мінімальний spike plan, створити тільки потрібні projects/demo.
+1. Portable docs і структура — створено.
+2. .NET 10 SDK, Git/IDE, GitHub repository — підготовлено; console template у гілці first-discovery-spike запускається за підтвердженням власника.
+3. Поточне: перший read-only scanner, потім мінімальні runtime viability spikes. Створювати тільки потрібні projects/demo.
 4. Не scaffold весь enterprise solution до розуміння vertical slice.
 
 ## Шість місяців, рекомендований розподіл

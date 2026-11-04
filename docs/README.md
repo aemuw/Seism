@@ -19,7 +19,8 @@
 | [Technical design](design/technical-design-uk.md) | Повний 36-розділовий дизайн, schema, adapters, safety, telemetry |
 | [Non-Docker support](design/non-docker-support.md) | Docker/Compose і managed local process як окремі profiles |
 | [Decision log](decisions/decision-log.md) | Статуси рішень, причини, superseded proposals |
-| [Roadmap](planning/roadmap.md) | Етапи, gates і резерв на диплом |
+| [Повна дорожня карта](planning/development-roadmap.md) | 19 етапів E00–E18: роботи, навчання, milestones/gates, minimum/optional і наступні п’ять кроків |
+| [Короткий календарний огляд](planning/roadmap.md) | Орієнтовний розподіл часу й продовження після диплома |
 | [Backlog](planning/backlog.md) | Роботи за пріоритетом і перевірювані acceptance criteria |
 | [Collaboration](development/collaboration.md) | Як власник і помічник розробляють та навчаються разом |
 | [Windows setup](development/setup-windows.md) | Що є, чого бракує, що встановлювати зараз/пізніше |

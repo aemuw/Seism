@@ -14,6 +14,18 @@
 
 ## P1 — довести вертикальний цикл
 
+- [x] Підготувати повну карту E00–E18 з milestones/gates і навчальними темами: development-roadmap.md.
+- [x] Console template Seism.Discovery.Spike створено власником; Hello World успішний за його підтвердженням.
+- [x] Root-only manifest scanner реалізовано власником; valid C# folder/missing argument/nonexistent folder дали очікуваний output за його перевірками.
+- [x] Scanner code і roadmap/docs committed власником, він підтвердив push; local branch tracking перевірено. PR/merge поки не робимо.
+- [x] No-manifest E01 і чотири regression outputs після refactor підтверджено власником.
+- [x] E02: TechnologyFinding/DiscoveryScanner, CLI/output окремо; mismatch type виправлено, refactor працює за manual runs власника.
+- [x] Refactor committed у c863670; mixed-root fixture створена, власник підтвердив усі три JS/TS/Python/JVM hints.
+- [x] Fixture committed у 4bbc21c; --json реалізовано в Program.cs, власник підтвердив normal/JSON/empty сценарії коротким повідомленням.
+- [x] Власник підтвердив JSON capture/external parse; JSON feature committed у 5c1caa5.
+- [x] Recursive discovery/ScanOptions реалізовані власником; nested/exclusion/mixed-root запуск коротко підтверджений після виправлення file location. Це manual confirmation, не повна limit/cancel verification.
+- [x] Створено xUnit project із 5 recursion/limit/cancel regression tests; власник коротко підтвердив успішний запуск, test output помічником не перевірений.
+- [ ] Explicit invalid-flag/exit-code та traversal limit/cancel checks.
 - [ ] Невеликий погоджений spike plan: files, commands, expected outputs, no enterprise scaffold.
 - [ ] Docker/Compose demo з керованим route, OTel identity, baseline/fault/recovery.
 - [ ] Redis latency 2000 ms: effect receipt, actual metric/trace evidence, owned restore.
