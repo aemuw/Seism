@@ -1,5 +1,11 @@
 # Історія змін
 
+## 2026-11-05 — CLI перевірено, manifest-analysis готова до PR
+
+- Local log: integration commit 8be72a1. Перевірено human і JSON CLI: Express/ecosystem з одним relative evidence, exit 0.
+- Invalid manifest: зрозуміла JSON error зі шляхом, без success result; PowerShell LASTEXITCODE явно перевірений як 3.
+- Власнику рекомендовано docs commit і PR/merge поточної гілки, потім E03 feasibility spike. Git actions помічником не виконувалися.
+
 ## 2026-11-05 — ScanAsync integration: 15 tests passed
 
 - Власник замінив stub; помічник запустив suite з --no-restore: 15 passed, 0 failed.
