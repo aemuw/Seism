@@ -1,0 +1,54 @@
+# Backlog
+
+Оновлено: 2026-11-04. Позначення: `[x]` фактично зроблено; `[ ]` ще не зроблено. Це початковий work breakdown, не дозвіл автономно реалізувати весь список.
+
+## P0 — контекст і середовище
+
+- [x] Перенести повний дизайн, додати пізніші уточнення, name Seism, handoff і collaboration rules.
+- [x] Зафіксувати перевірений tool inventory, не встановлюючи software.
+- [ ] Власник створив empty GitHub repository; URL відомий.
+- [ ] .NET 10 SDK підтверджено на машині.
+- [ ] Git init/commit/remote/push документації виконано й перевірено.
+- [ ] Додано методички/фактичний deadline або зафіксовано їх відсутність.
+
+## P1 — довести вертикальний цикл
+
+- [ ] Невеликий погоджений spike plan: files, commands, expected outputs, no enterprise scaffold.
+- [ ] Docker/Compose demo з керованим route, OTel identity, baseline/fault/recovery.
+- [ ] Redis latency 2000 ms: effect receipt, actual metric/trace evidence, owned restore.
+- [ ] Fragile/resilient variant дає різний business outcome за однакового fault/workload.
+- [ ] Native managed .NET process без target Compose/Dockerfile: start/identity/health, stop/restart, unrelated processes untouched.
+- [ ] Supervisor/Agent crash recovery native profile виміряно, unsupported terminal-only behavior пояснено.
+- [ ] Missing telemetry → Inconclusive/abort; Control Plane disconnect → cleanup за lease.
+
+## P2 — мінімальний продукт
+
+- [ ] Versioned unified resource/dependency/evidence model і snapshots.
+- [ ] Compose/config/ecosystem manifest readers + explicit local launch manifest.
+- [ ] Identity normalization env/session/service/instance, alias/proxy mapping, conflicts видимі.
+- [ ] Capability-aware adapters: Docker, LocalProcess, TCP proxy, HTTP fault route.
+- [ ] Persisted experiment definitions/runs/actions, journal, dedup/fencing, startup recovery.
+- [ ] Telemetry query adapters + exact workload assertions, min samples/freshness.
+- [ ] Reverse reachability/SCC/fan-in; rule recommendations із prerequisites/evidence.
+- [ ] Simple graph/live UI, report JSON/Markdown/HTML; unknown не зелений.
+- [ ] Predicted/observed comparison single fault і runtime-only dependency annotation.
+
+## P3 — дипломне підтвердження
+
+- [ ] Ground truth незалежний від detector, held-out configs, fragile/resilient controls.
+- [ ] Discovery precision/recall, prediction/detector quality, unknown coverage.
+- [ ] Execution/cleanup timings, crash/duplicate/conflict tests, repeatable trials.
+- [ ] Telemetry/proxy overhead ablation з однаковим load/hardware.
+- [ ] Один CLI/CI workflow з artifacts і cleanup verification.
+- [ ] Supported matrix, threat model, known limitations, final results і supervisor description.
+
+## P4 — розширення за резерву
+
+- [ ] Вузькі Roslyn rules — рекомендований перший кандидат.
+- [ ] Kubernetes manifest discovery, далі один scoped execution fault.
+- [ ] Scoped DNS або Linux packet loss на supported profile.
+- [ ] Kafka detection/broker outage/lag; partition semantics окремо.
+- [ ] Sequential scenario designer, потім concurrent two-fault case.
+- [ ] AI explanation із evidence IDs, no-AI fallback.
+
+Жоден пункт P4 не стає обов’язковим лише через згадку в обговоренні. Production execution, unrestricted host process management і deep semantic analysis всіх мов не входять до цього backlog MVP.

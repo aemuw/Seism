@@ -1,0 +1,41 @@
+# Build and IDE output
+**/bin/
+**/obj/
+.vs/
+.idea/
+*.user
+*.suo
+
+# JavaScript and Python environments
+**/node_modules/
+**/dist/
+**/.venv/
+**/__pycache__/
+
+# Secrets: examples are allowed only with safe placeholders
+.env
+.env.*
+!.env.example
+!**/.env.example
+*.pfx
+*.p12
+*.key
+secrets/
+
+# Local state and generated experiment data
+work/
+artifacts/
+TestResults/
+coverage/
+*.log
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+.DS_Store
+Thumbs.db
+
+# Machine-local overrides
+*.local.json
+*.local.yaml
+*.local.yml
