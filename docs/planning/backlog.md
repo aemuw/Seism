@@ -1,6 +1,6 @@
 # Backlog
 
-Оновлено: 2026-11-04. Позначення: `[x]` фактично зроблено; `[ ]` ще не зроблено. Це початковий work breakdown, не дозвіл автономно реалізувати весь список.
+Оновлено: 2026-12-02. Позначення: `[x]` фактично зроблено; `[ ]` ще не зроблено. Це початковий work breakdown, не дозвіл автономно реалізувати весь список.
 
 ## P0 — контекст і середовище
 
@@ -9,7 +9,7 @@
 - [x] Власник створив GitHub repository; URL https://github.com/aemuw/Seism відомий.
 - [x] Власник надав вивід перевірки .NET 10 SDK 10.0.403.
 - [x] Локальний Git ініціалізовано власником; перевірено origin і tracking `main...origin/main`.
-- [ ] Свіжа перевірка опублікованого вмісту GitHub після наступного docs push.
+- [x] Перевірено опублікований вміст GitHub 2026-12-02: `main` = `cffb808`, збігається з локальною копією.
 - [ ] Додано методички/фактичний deadline або зафіксовано їх відсутність.
 
 ## P1 — довести вертикальний цикл
@@ -27,12 +27,15 @@
 - [x] Створено xUnit project із 5 recursion/limit/cancel regression tests; власник коротко підтвердив успішний запуск, test output помічником не перевірений.
 - [ ] Explicit invalid-flag/exit-code та traversal limit/cancel checks.
 - [ ] Невеликий погоджений spike plan: files, commands, expected outputs, no enterprise scaffold.
+- [x] Tiny HTTP spike: стаб → DemoApi → Runner, baseline/fault/recovery/cleanup (без Docker, без OTel, відмова всередині стабу).
 - [ ] Docker/Compose demo з керованим route, OTel identity, baseline/fault/recovery.
 - [ ] Redis latency 2000 ms: effect receipt, actual metric/trace evidence, owned restore.
 - [ ] Fragile/resilient variant дає різний business outcome за однакового fault/workload.
 - [ ] Native managed .NET process без target Compose/Dockerfile: start/identity/health, stop/restart, unrelated processes untouched.
 - [ ] Supervisor/Agent crash recovery native profile виміряно, unsupported terminal-only behavior пояснено.
 - [ ] Missing telemetry → Inconclusive/abort; Control Plane disconnect → cleanup за lease.
+
+- [ ] Тонкий наскрізний зріз (D030): CLI → Core → Agent → одна відмова → JSON-звіт, без PostgreSQL і UI.
 
 ## P2 — мінімальний продукт
 
